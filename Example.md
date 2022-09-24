@@ -1,4 +1,5 @@
-Below a simple example describing the structure for the categoties and controls. NOte 
+Below a simple example describing the structure to specify controls, categories and rooms. Note that the icons and images use relative paths referencing the source directory of the PWA icon and image sources. Alternatively, URLs could be used, e.g. `http:/myserver.org/my_image.svg`
+
 ```json
 {
     "controls": [
