@@ -1,6 +1,6 @@
 # loxberrypwa wiki
 
-[MQTT topics API](./MQTT-API)
+[MQTT API](./MQTT-API)
 
 [JSON data model](./JSON-data-model)
 
