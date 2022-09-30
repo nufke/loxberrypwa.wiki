@@ -12,7 +12,7 @@ Fields indicated with '?' are optional
   name: string,                       // GUI name
   icon: {
           href: string,               // location or URL to SVG icon
-          default_color?: string      // default color in RGB hex notation, e.g. #FFFFFF (optional)
+          default_color?: string,     // default color in RGB hex notation, e.g. #FFFFFF (optional)
           active_color?: string       // color when active in RGB hex notation, e.g. #FFFFFF (optional)
         }
   type: string,                       // type of control, e.g., switch, button, slider, etc. See below
@@ -45,8 +45,11 @@ The control type is a string (enum) which defines the style of the button.
 "switch"   // toggle switch 
 "updown"   // up/down (+/-) buttons
 "light"    // light control, plus (+) button
+"light_c"  // central light control, no button
 "text"     // status text, no button
 "tempctrl" // temperature control, no button
+"screen"   // sunscreen control, ^/v buttons
+"screen_c  // central sunscreens control, no button
 ```
 
 # JSON data model for categories
