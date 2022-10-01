@@ -53,4 +53,4 @@ The MQTT settings API is introduced to manage general app settings. It supports 
 /loxberry/app/settings/set     -> { "controls": [ ... ],  "categories": [ ... ], "rooms": [ ... ] }
 ```
 
-More information on the data model is given [here](../JSON-data-model.md)
+More information on the data model is given [here](../JSON-data-model)
