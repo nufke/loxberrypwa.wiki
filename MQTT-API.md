@@ -18,8 +18,8 @@ The MQTT topic API for controls is listed below. The `hwid` refers to the hardwa
 
 ```
 /loxberry/app/<hwid>/<control-uuid>/name                 -> "Light control"
-/loxberry/app/<hwid>/<control-uuid>/icon/default_href    -> "http://myserver.org/bulb.svg"
-/loxberry/app/<hwid>/<control-uuid>/icon/default_color   -> "#CECECE"
+/loxberry/app/<hwid>/<control-uuid>/icon/href            -> "http://myserver.org/bulb.svg"
+/loxberry/app/<hwid>/<control-uuid>/icon/color           -> "#CECECE"
 /loxberry/app/<hwid>/<control-uuid>/type                 -> "switch"
 /loxberry/app/<hwid>/<control-uuid>/room                 -> "2001" (should match <room-uuid>)
 /loxberry/app/<hwid>/<control-uuid>/category             -> "1001" (should match <category-uuid>)
@@ -29,7 +29,7 @@ The MQTT topic API for controls is listed below. The `hwid` refers to the hardwa
 /loxberry/app/<hwid>/<control-uuid>/order                -> 1
 /loxberry/app/<hwid>/<control-uuid>/state/value          -> "1"
 /loxberry/app/<hwid>/<control-uuid>/state/format         -> "%s"
-/loxberry/app/<hwid>/<control-uuid>/state/default_color  -> "#FFFFFF"
+/loxberry/app/<hwid>/<control-uuid>/state/color          -> "#FFFFFF"
 
 ```
 
