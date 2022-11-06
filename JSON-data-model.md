@@ -143,25 +143,25 @@ In order to map the rooms, categories and controls from a Loxone Miniserver menu
 **NOTE: At this stage not all functions are generated / translated. As such the generated JSON data model should be seen as a template and requires additional manual modification or additions.**
 
 ```
-var cats = Object.values(msg.payload.cats);
-var rooms = Object.values(msg.payload.rooms);
-var controls = Object.values(msg.payload.controls);
+let cats = Object.values(msg.payload.cats);
+let rooms = Object.values(msg.payload.rooms);
+let controls = Object.values(msg.payload.controls);
 
-var hwinfo = msg.payload.msInfo.serialNr;
+let hwinfo = msg.payload.msInfo.serialNr;
 
 cats.sort((a, b) => { return a.name.localeCompare(b.name); }) // sort A-Z
 rooms.sort((a, b) => { return a.name.localeCompare(b.name); }) // sort A-Z
 controls.sort((a, b) => { return a.name.localeCompare(b.name); }) // sort A-Z
 
-var cats_arr = [];
-var rooms_arr = [];
-var controls_arr = [];
+let cats_arr = [];
+let rooms_arr = [];
+let controls_arr = [];
 
-var cat_names = [];
-var cat_icons = [];
-var room_names = [];
+let cat_names = [];
+let cat_icons = [];
+let room_names = [];
 
-var i=0; // used to order element
+let i=0; // used to order element
 
 cats.forEach( (item) => {
     let category =
@@ -172,8 +172,9 @@ cats.forEach( (item) => {
             icon: {
                 href: "assets/svg_icons/" + item.image },
         order: i,
-        is_favorite: false,
-        is_visible: true
+        is_favorite: item.isFavorite,
+        is_visible: true,
+        is_protected: false
     };
     i++;
     cat_names[item.uuid] = item.name;
@@ -191,8 +192,9 @@ rooms.forEach((item) => {
         name: item.name,
         icon: { href: "assets/svg_icons/" + item.image },
         order: i,
-        is_favorite: false,
-        is_visible: true
+        is_favorite: item.isFavorite,
+        is_visible: true,
+        is_protected: false
     };
     i++;
     room_names[item.uuid] = item.name;
@@ -201,24 +203,38 @@ rooms.forEach((item) => {
 
 i = 0;
 
-controls.forEach( (item) => {
+controls.forEach((item) => {
     let icon;
-    if (item.defaultIcon)
-      icon = item.defaultIcon + ".svg";
+    if (item.defaultIcon) {
+        icon = item.defaultIcon;
+        if (icon.search(".svg") == -1)
+          icon = icon + ".svg";
+    }
     else
       icon = cat_icons[item.cat];
 
     if (item.type === "UpDownDigital") item.type="updown";
-    if (item.type === "InfoOnlyAnalog") item.type = "text";
-    if (item.type === "InfoOnlyDigital") item.type = "text";
-    if (item.type === "InfoOnlyText") item.type = "text";
+
+    if ( (item.type === "InfoOnlyAnalog") ||
+         (item.type === "InfoOnlyDigital") ||
+         (item.type === "InfoOnlyText") || 
+         (item.type === "TextState") ) item.type = "text";
+
     if (item.type === "LightControllerV2") item.type = "light";
     if (item.type === "Pushbutton") item.type = "push";
     if (item.type === "CentralLightController") item.type = "light_c";
     if (item.type === "Jalousie") item.type = "screen";
     if (item.type === "CentralJalousie") item.type = "screen_c";
     if (item.type === "IRoomController") item.type = "tempctrl";
-    if (item.type === "TextState") item.type = "text";
+    
+    let list_arr = undefined;
+    if (item.type === "Radio") {
+        item.type = "radio";
+        let outputs = Object.values(item.details.outputs);
+        list_arr = [];
+        list_arr.push({ name: item.details.allOff });
+        outputs.forEach( item => list_arr.push({ name: item }));
+    }
 
     let control =
     {
@@ -231,15 +247,18 @@ controls.forEach( (item) => {
         category: item.cat,
         is_favorite: false,
         is_visible: true,
+        is_protected: item.isSecured,
         state: {
            value: "0",
            format: "%s"
         },
         order: i
     };
+    if (list_arr) control.state['list'] = list_arr;
     i++;
     controls_arr.push(control);
 });
+
 
 msg.payload = {
     controls: controls_arr,
