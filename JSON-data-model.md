@@ -75,8 +75,7 @@ Value of `state` when `type` is `"radio"`:
 ```
 {
   value: string,                // number for active item in the list (0 = off)
-  list_names?: string[],        // name for each radio item
-  list_color?: string[]         // color for each radio item
+  list: [ ... ]                 // array for each radio item containing name, color and icon
 }
 ```
 
