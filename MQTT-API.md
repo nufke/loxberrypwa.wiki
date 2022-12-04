@@ -1,104 +1,62 @@
-**NOTE**: JSON data model under development and will change!
+**NOTE**: MQTT topic API under development and will change!
 
-## Top-level structure
+## MQTT topic prefix
 
-The overall structure is given below:
+The topic prefix can be specified in the App settings. In this example, the topic prefix `/loxberry/app` is used.
 
-```
-{
-  "controls": [ ... ],
-  "categories": [ ... ],
-  "rooms": [ ... ]
-}
-```
+## MQTT settings API
 
-Each section `controls`, `categories` and `rooms` contains an array of elements as specified below.
-
-## Data model for controls
-
-This model is used within the app to manage the properties of the control elements. The elements (keys) in the data model match the MQTT topic names.
-
-Fields indicated with '?' are optional
+The MQTT settings API is used to send an initial App structure in the form of a single JSON object containing all controls, categories, and rooms, to  MQTT topic `/loxberry/app/structure`. The upload is incremental, which means changes to existing objects will be overridden and old objects remain available. To flush all objects, an empty string message should be sent to `/loxberry/app/structure`.
 
 ```
-{
-  hwid: string,                       // hardware identifier of the device
-  uuid: string,                       // unique identifier to identify the control as MQTT topic
-  name: string,                       // GUI name
-  icon: {
-          href: string,               // location or URL of SVG icon
-          color?: string              // color of icon in RGB hex notation, e.g. #FFFFFF (optional)
-        },
-  type: string,                       // type of control, e.g., switch, button, slider, etc. See below
-  room: string,                       // uuid of room (hwid of room should match hwid of control)
-  category: string,                   // uuid of category (hwid of category should match hwid of control)
-  is_favorite?: Boolean,              // elevate to favorite item (optional)
-  is_visible?: Boolean,               // make control invisible
-  is_protected?: Boolean,             // passwd/PIN protected control (optional)
-  order?: Number,                     // defines order in the App list (optional)
-  details: { ... }                    // details of the control (see below)
-  states: { ... }                     // states of the control (see below)
-}
+/loxberry/app/structure -> { "controls": { ... },  "categories": { ... }, "rooms": { ... } }
 ```
 
-### Control types
+More information on the JSON data model is given [here](JSON-data-model.md)
 
-The control key `type` is a string which defines the style of the control and its associated button(s):
+After sending the initial structure, each control, category, and room item in the App has multiple associated MQTT topics registered which enable updates of individual element as shown below.
 
-*NOTE: Not all controls are fully functional*
+## MQTT control API
 
-```
-"central_jalousie           // central sunscreen / shutter control, no button
-"central_light_controller"  // central light control, no button
-"info_only_analog"          // show analog value , no button
-"info_only_digital"         // show digital (2-state) value, no button
-"info_only_text"            // show text, no button
-"i_room_controller"         // room controller, no button
-"jalousie"                  // sunscreen / shutter control, up/down buttons
-"light_controller_v2"       // light control, plus button
-"pushbutton"                // push button
-"radio"                     // up/down buttons to select state from list-box
-"slider"                    // plus/minus buttons, slider only visible in detailed view
-"switch"                    // toggle switch
-"webpage"                   // button to external link (e.g. webpage, app)
-```
-
-The nested JSON structure for the control `details` and `states` depend on the type of control:
-
-## Data model for categories
+An example for the MQTT topic API for controls is listed below.
 
 ```
-{
-  hwid: string,                       // hardware identifier of the device
-  uuid: string,                       // unique identifier to identify the category as MQTT topic
-  name: string,                       // GUI name
-  icon: {
-          href: string,               // location or URL to SVG icon
-          color?: string              // default color in RGB hex notation, e.g. #FFFFFF (optional)
-        },
-  image?: string,                     // bitmap image (optional)
-  is_favorite?: Boolean,              // make favorite item (optional)
-  is_visible?: Boolean,               // make category invisible
-  is_protected?: Boolean,             // passwd/PIN protected control (optional)
-  order?: Number                      // defines order in list box (optional)
-}
-```
-
-## Data model for rooms
+/loxberry/app/<hwid>/<control-uuid>/name            -> "Light control"
+/loxberry/app/<hwid>/<control-uuid>/mqtt_cmd        -> "my_mqtt_device/cmd"
+/loxberry/app/<hwid>/<control-uuid>/icon/href       -> "http://myserver.org/bulb.svg"
+/loxberry/app/<hwid>/<control-uuid>/icon/color      -> "#CECECE"
+/loxberry/app/<hwid>/<control-uuid>/type            -> "switch"
+/loxberry/app/<hwid>/<control-uuid>/room            -> "2001" (should match <room-uuid>)
+/loxberry/app/<hwid>/<control-uuid>/category        -> "1001" (should match <category-uuid>)
+/loxberry/app/<hwid>/<control-uuid>/is_favorite     -> false
+/loxberry/app/<hwid>/<control-uuid>/is_visible      -> true
+/loxberry/app/<hwid>/<control-uuid>/is_protected    -> false
+/loxberry/app/<hwid>/<control-uuid>/order           -> 1
+/loxberry/app/<hwid>/<control-uuid>/details/format  -> "%s"
+/loxberry/app/<hwid>/<control-uuid>/states/active   -> "1"
 
 ```
-{
-  hwid: string,                       // hardware identifier of the device
-  uuid: string,                       // unique identifier to identify the room as MQTT topic
-  name: string,                       // GUI name
-  icon: {
-          href: string,               // URL to SVG icon
-          color?: string              // RGB hex notation, e.g. #FFFFFF (optional)
-        },
-  image?: string,                     // bitmap image (optional)
-  is_favorite?: Boolean,              // make favorite item (optional)
-  is_visible?: Boolean,               // make room invisible
-  is_protected?: Boolean,             // passwd/PIN protected control (optional)
-  order?: Number                      // defines order in list box (optional)
-}
+
+## MQTT category API
+
+An example for the MQTT topic API for categories is listed below.
+
+```
+/loxberry/app/<hwid>/<category-uuid>/name           -> "Lighting"
+/loxberry/app/<hwid>/<category-uuid>/icon/href      -> "http://myserver.org/lighting_icon.svg"
+/loxberry/app/<hwid>/<category-uuid>/is_visible     -> true
+/loxberry/app/<hwid>/<category-uuid>/is_protected   -> false
+/loxberry/app/<hwid>/<category-uuid>/order          -> 1
+```
+
+## MQTT room API
+
+An example for the MQTT topic API for rooms is listed below.
+
+```
+/loxberry/app/<hwid>/<room-uuid>/name               -> "Living Room"
+/loxberry/app/<hwid>/<room-uuid>/icon/href          -> "http://myserver.org/living_room_icon.svg"
+/loxberry/app/<hwid>/<room-uuid>/is_visible         -> true
+/loxberry/app/<hwid>/<room-uuid>/is_protected       -> false
+/loxberry/app/<hwid>/<room-uuid>/order              -> 1
 ```
