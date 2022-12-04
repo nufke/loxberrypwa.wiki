@@ -6,9 +6,9 @@ The overall structure is given below:
 
 ```
 {
-  "controls": [ ... ],
-  "categories": [ ... ],
-  "rooms": [ ... ]
+  "controls": { ... },
+  "categories": { ... },
+  "rooms": { ... }
 }
 ```
 
@@ -24,20 +24,22 @@ Fields indicated with '?' are optional
 {
   hwid: string,                       // hardware identifier of the device
   uuid: string,                       // unique identifier to identify the control as MQTT topic
+  mqtt_cmd: string                    // MQTT topic to send command
   name: string,                       // GUI name
   icon: {
           href: string,               // location or URL of SVG icon
           color?: string              // color of icon in RGB hex notation, e.g. #FFFFFF (optional)
         },
   type: string,                       // type of control, e.g., switch, button, slider, etc. See below
-  room: string,                       // uuid of room (hwid of room should match hwid of control)
-  category: string,                   // uuid of category (hwid of category should match hwid of control)
-  is_favorite?: Boolean,              // elevate to favorite item (optional)
-  is_visible?: Boolean,               // make control invisible
-  is_protected?: Boolean,             // passwd/PIN protected control (optional)
+  room: string,                       // uuid of room
+  category: string,                   // uuid of category
+  is_favorite?: boolean,              // elevate to favorite item (optional)
+  is_visible?: boolean,               // make control invisible
+  is_protected?: boolean,             // passwd/PIN protected control (optional)
   order?: Number,                     // defines order in the App list (optional)
-  details: { ... }                    // details of the control (see below)
-  states: { ... }                     // states of the control (see below)
+  details: { ... }                    // details of the control
+  states: { ... }                     // states of the control
+  subcontrols?: { ... }               // subcontrols (optional)
 }
 ```
 
@@ -63,7 +65,7 @@ The control key `type` is a string which defines the style of the control and it
 "webpage"                   // button to external link (e.g. webpage, app)
 ```
 
-The nested JSON structure for the control `details` and `states` depend on the type of control:
+The nested JSON structure for the control `details` and `states` depend on the type of control.
 
 ## Data model for categories
 
@@ -77,9 +79,9 @@ The nested JSON structure for the control `details` and `states` depend on the t
           color?: string              // default color in RGB hex notation, e.g. #FFFFFF (optional)
         },
   image?: string,                     // bitmap image (optional)
-  is_favorite?: Boolean,              // make favorite item (optional)
-  is_visible?: Boolean,               // make category invisible
-  is_protected?: Boolean,             // passwd/PIN protected control (optional)
+  is_favorite?: boolean,              // make favorite item (optional)
+  is_visible?: boolean,               // make category invisible
+  is_protected?: boolean,             // passwd/PIN protected control (optional)
   order?: Number                      // defines order in list box (optional)
 }
 ```
@@ -96,9 +98,9 @@ The nested JSON structure for the control `details` and `states` depend on the t
           color?: string              // RGB hex notation, e.g. #FFFFFF (optional)
         },
   image?: string,                     // bitmap image (optional)
-  is_favorite?: Boolean,              // make favorite item (optional)
-  is_visible?: Boolean,               // make room invisible
-  is_protected?: Boolean,             // passwd/PIN protected control (optional)
+  is_favorite?: boolean,              // make favorite item (optional)
+  is_visible?: boolean,               // make room invisible
+  is_protected?: boolean,             // passwd/PIN protected control (optional)
   order?: Number                      // defines order in list box (optional)
 }
 ```
