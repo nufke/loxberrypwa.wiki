@@ -37,8 +37,8 @@ Fields indicated with '?' are optional
   is_visible?: boolean,               // make control invisible
   is_protected?: boolean,             // passwd/PIN protected control (optional)
   order?: Number,                     // defines order in the App list (optional)
-  details: { ... }                    // details of the control
-  states: { ... }                     // states of the control
+  details: { ... },                   // details of the control
+  states: { ... },                    // states of the control
   subcontrols?: { ... }               // subcontrols (optional)
 }
 ```
