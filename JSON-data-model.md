@@ -24,7 +24,7 @@ Fields indicated with '?' are optional
 {
   hwid: string,                       // hardware identifier of the device
   uuid: string,                       // unique identifier to identify the control as MQTT topic
-  mqtt_cmd: string                    // MQTT topic to send command
+  mqtt_cmd: string,                   // MQTT topic to send command
   name: string,                       // GUI name
   icon: {
           href: string,               // location or URL of SVG icon
