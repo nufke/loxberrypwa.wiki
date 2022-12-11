@@ -1,3 +1,5 @@
+## Controls
+
 This page lists the development status of the controls and subcontrols.
 
 | (Sub)Control             | Status            |
@@ -62,3 +64,13 @@ This page lists the development status of the controls and subcontrols.
 | webpage                  | Not started       |
 | window                   | Not started       |
 | window_monitor           | Not started       |
+
+## Other planned capabilties and features
+
+| Feature                  | Status            |
+|--------------------------|-------------------|
+| dark / light theme       | Available         |
+| homescreen widgets       | Not started       |
+| language support         | Not started       |
+| loxberry plugins         | Not started       |
+| weather forecast         | Not started       |
