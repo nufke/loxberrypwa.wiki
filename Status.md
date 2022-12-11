@@ -65,12 +65,14 @@ This page lists the development status of the controls and subcontrols.
 | window                   | Not started       |
 | window_monitor           | Not started       |
 
-## Other planned capabilties and features
+## Other capabilties and features
 
 | Feature                  | Status            |
 |--------------------------|-------------------|
 | dark / light theme       | Available         |
 | homescreen widgets       | Not started       |
-| language support         | Not started       |
+| multi-language support   | Not started       |
 | loxberry plugins         | Not started       |
+| voice control            | Not started       |
 | weather forecast         | Not started       |
+
