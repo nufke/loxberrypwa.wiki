@@ -15,7 +15,7 @@ This page lists the development status of the controls and subcontrols.
 | central_jalousie         | Not started       |
 | central_light_controller | Not started       |
 | climate_controller       | Not started       |
-| climate_controller_u_    | Not started       |
+| climate_controller_u_s   | Not started       |
 | color_picker             | Not started       |
 | color_picker_v2          | Not started       |
 | daytimer                 | Not started       |
