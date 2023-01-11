@@ -66,7 +66,7 @@ For additional requests or ideas, you can raise an [issue](https://github.com/nu
 | Window                   | Not started       |
 | WindowMonitor            | Not started       |
 
-## Other capabilties
+## Other capabilities
 
 | Feature                     | Status                 |
 |-----------------------------|------------------------|
@@ -87,7 +87,7 @@ For additional requests or ideas, you can raise an [issue](https://github.com/nu
 | voice control               | Not started            |
 | weather forecast            | Not started            |
 
-## Other requirements
+## Other proposals
 
 * region-dependent time/date notation (e.g. 8:00pm vs 20:00h)
 * region dependent number formatting or scientific notation (e.g. 1000000 displayed as 1.000.000 or 1,000,000 or 1E+06 )
