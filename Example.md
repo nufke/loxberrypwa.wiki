@@ -4,17 +4,17 @@ Note that the icons and images use relative paths, referencing the source direct
 
 ## Load structure
 
-To initialize the App with a structure, send it over MQTT as string to topic `/loxberry/app/structure`:
+To initialize the App with a structure, send the structure as JSON string with topic `/loxberry/app/structure`:
 
 ```
-/loxberry/app/structure  '{ "controls": { ... },  "categories": { ... }, "rooms": { ... } }'
+/loxberry/app/structure '{ "controls": { ... },  "categories": { ... }, "rooms": { ... } }'
 ```
 
-Make sure that the keys of the controls, categories and rooms, use string format `hwid/uuid`, and match with the values for `hwid` and `uuid` in each element.
+Make sure that the keys of the controls, categories and rooms, use the format `hwid/uuid`, and match with the values for `hwid` and `uuid` in each element.
 
-The string values of `room` and `category` should match with the `uuid` of these elements. It is assumed that room and category in a control belong to the same `hwid`.
+The string values of `room` and `category` should match with the `uuid` of these elements. It is assumed that `uuid` for the room and category in a control belong to the same `hwid`.
 
-Updates to the structure are *incremental*, which means changes to existing objects will be overridden and old objects remain available. To reset/flush all elements in the App, an empty string message should be sent to `/loxberry/app/structure`.
+Sending updated structures are considered *incremental*, which means changes to existing objects will be overridden and old objects remain available. To reset/flush all elements in the App, an empty string message should be sent to `/loxberry/app/structure`.
 
 ### Simple JSON example
 
@@ -27,7 +27,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1000/cmd",
             "name": "Lighting Livingroom",
             "icon": {
-                "href": "assets/svg_icons/bulb-outline.svg"
+                "href": "assets/icons/svg/bulb-outline.svg"
             },
             "type": "LightControllerV2",
             "room": "2000",
@@ -65,7 +65,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1001/cmd",
             "name": "Lighting Kitchen",
             "icon": {
-                "href": "assets/svg_icons/bulb-outline.svg"
+                "href": "assets/icons/svg/bulb-outline.svg"
             },
             "type": "Pushbutton",
             "room": "2001",
@@ -89,7 +89,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1002/cmd",
             "name": "Lighting Bath",
             "icon": {
-                "href": "assets/svg_icons/bulb-outline.svg"
+                "href": "assets/icons/svg/bulb-outline.svg"
             },
             "type": "Switch",
             "room": "2002",
@@ -113,7 +113,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1003/cmd",
             "name": "Lighting Bed",
             "icon": {
-                "href": "assets/svg_icons/bulb-outline.svg"
+                "href": "assets/icons/svg/bulb-outline.svg"
             },
             "type": "LightControllerV2",
             "room": "2003",
@@ -140,7 +140,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1004/cmd",
             "name": "Temperature",
             "icon": {
-                "href": "assets/svg_icons/thermometer-outline.svg"
+                "href": "assets/icons/svg/thermometer-outline.svg"
             },
             "type": "InfoOnlyAnalog",
             "room": "2000",
@@ -167,7 +167,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1005/cmd",
             "name": "Temperature",
             "icon": {
-                "href": "assets/svg_icons/thermometer-outline.svg"
+                "href": "assets/icons/svg/thermometer-outline.svg"
             },
             "type": "InfoOnlyAnalog",
             "room": "2001",
@@ -194,7 +194,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1006/cmd",
             "name": "Temperature",
             "icon": {
-                "href": "assets/svg_icons/thermometer-outline.svg"
+                "href": "assets/icons/svg/thermometer-outline.svg"
             },
             "type": "InfoOnlyAnalog",
             "room": "2002",
@@ -221,7 +221,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1007/cmd",
             "name": "Temperature",
             "icon": {
-                "href": "assets/svg_icons/thermometer-outline.svg"
+                "href": "assets/icons/svg/thermometer-outline.svg"
             },
             "type": "InfoOnlyAnalog",
             "room": "2003",
@@ -248,7 +248,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1008/cmd",
             "name": "Thermostat",
             "icon": {
-                "href": "assets/svg_icons/knob-solid.svg"
+                "href": "assets/icons/svg/knob-solid.svg"
             },
             "type": "Slider",
             "room": "2000",
@@ -278,7 +278,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1009/cmd",
             "name": "Thermostat",
             "icon": {
-                "href": "assets/svg_icons/knob-solid.svg"
+                "href": "assets/icons/svg/knob-solid.svg"
             },
             "type": "Slider",
             "room": "2001",
@@ -308,7 +308,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1010/cmd",
             "name": "Thermostat",
             "icon": {
-                "href": "assets/svg_icons/knob-solid.svg"
+                "href": "assets/icons/svg/knob-solid.svg"
             },
             "type": "Slider",
             "room": "2002",
@@ -338,7 +338,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1011/cmd",
             "name": "Thermostat",
             "icon": {
-                "href": "assets/svg_icons/knob-solid.svg"
+                "href": "assets/icons/svg/knob-solid.svg"
             },
             "type": "Slider",
             "room": "2003",
@@ -368,7 +368,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1012/cmd",
             "name": "Musicplayer",
             "icon": {
-                "href": "assets/svg_icons/music-solid.svg"
+                "href": "assets/icons/svg/music-solid.svg"
             },
             "type": "Radio",
             "room": "2000",
@@ -400,7 +400,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1013/cmd",
             "name": "Musicplayer",
             "icon": {
-                "href": "assets/svg_icons/music-solid.svg"
+                "href": "assets/icons/svg/music-solid.svg"
             },
             "type": "Radio",
             "room": "2001",
@@ -432,7 +432,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "mqtt_cmd": "nodered/9999/1014/cmd",
             "name": "Musicplayer",
             "icon": {
-                "href": "assets/svg_icons/music-solid.svg"
+                "href": "assets/icons/svg/music-solid.svg"
             },
             "type": "Radio",
             "room": "2002",
@@ -464,7 +464,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "name": "Musicplayer",
             "mqtt_cmd": "nodered/9999/1015/cmd",
             "icon": {
-                "href": "assets/svg_icons/music-solid.svg"
+                "href": "assets/icons/svg/music-solid.svg"
             },
             "type": "Radio",
             "room": "2003",
@@ -497,7 +497,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "3000",
             "name": "Lighting",
             "icon": {
-                "href": "assets/svg_icons/bulb-outline.svg"
+                "href": "assets/icons/svg/bulb-outline.svg"
             },
             "is_favorite": true,
             "is_visible": true,
@@ -511,7 +511,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "3001",
             "name": "Sensors",
             "icon": {
-                "href": "assets/svg_icons/map-marker-solid.svg"
+                "href": "assets/icons/svg/map-marker-solid.svg"
             },
             "is_favorite": false,
             "is_visible": true,
@@ -525,7 +525,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "3002",
             "name": "Audio",
             "icon": {
-                "href": "assets/svg_icons/music-solid.svg"
+                "href": "assets/icons/svg/music-solid.svg"
             },
             "is_favorite": false,
             "is_visible": true,
@@ -539,7 +539,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "3003",
             "name": "Heating",
             "icon": {
-                "href": "assets/svg_icons/home-heating-solid.svg"
+                "href": "assets/icons/svg/home-heating-solid.svg"
             },
             "is_favorite": false,
             "is_visible": true,
@@ -555,7 +555,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "2000",
             "name": "Living Room",
             "icon": {
-                "href": "assets/svg_icons/couch-solid.svg"
+                "href": "assets/icons/svg/couch-solid.svg"
             },
             "is_favorite": true,
             "is_visible": true,
@@ -570,7 +570,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "2001",
             "name": "Kitchen",
             "icon": {
-                "href": "assets/svg_icons/utensils-solid.svg"
+                "href": "assets/icons/svg/utensils-solid.svg"
             },
             "is_favorite": false,
             "is_visible": true,
@@ -582,7 +582,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "2002",
             "name": "Bathroom",
             "icon": {
-                "href": "assets/svg_icons/shower-solid.svg"
+                "href": "assets/icons/svg/shower-solid.svg"
             },
             "is_favorite": false,
             "is_visible": true,
@@ -597,7 +597,7 @@ Updates to the structure are *incremental*, which means changes to existing obje
             "uuid": "2003",
             "name": "Bedroom",
             "icon": {
-                "href": "assets/svg_icons/bed-outline.svg"
+                "href": "assets/icons/svg/bed-outline.svg"
             },
             "is_favorite": false,
             "is_visible": true,
