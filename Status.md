@@ -53,6 +53,7 @@ For additional requests or ideas, you can raise an [issue](https://github.com/nu
 | IRoom                    | Not started       |
 | IRoomController          | Under development |
 | IRoomControllerV2        | Not started       |
+| IRoomControllerV2021     | Not started       |
 | Irrigation               | Not started       |
 | Jalousie                 | Under development |
 | LeftRightAnalog          | Not started       |
